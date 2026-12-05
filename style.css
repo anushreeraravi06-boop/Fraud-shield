@@ -1,0 +1,398 @@
+
+/* =========================================
+   FRAUD SHIELD - MAIN STYLESHEET
+   Official Design System
+========================================= */
+
+:root {
+  --green: #064B36;
+  --cream: #F7F0E3;
+  --beige: #D9C4A3;
+  --brown: #3A241A;
+  --gold: #C8A66A;
+  --white: #FFFFFF;
+  --light-green: #E7F0E9;
+  --danger: #B83232;
+  --success: #24734D;
+  --shadow: 0 8px 25px rgba(58,36,26,0.09);
+  --radius: 16px;
+}
+
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--brown);
+  line-height: 1.6;
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--cream);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  padding: 18px 7%;
+}
+
+.logo {
+  color: var(--green);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+nav a {
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+/* HERO SECTION */
+
+.hero {
+  min-height: 480px;
+  background: linear-gradient(
+    120deg,
+    var(--cream),
+    #E9DCC8
+  );
+  padding: 80px 8%;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.15;
+  color: var(--green);
+}
+
+.hero h2 {
+  color: var(--brown);
+  font-size: clamp(20px, 3vw, 28px);
+  margin-top: 15px;
+}
+
+.hero p {
+  font-size: 16px;
+  max-width: 600px;
+  color: #665548;
+}
+
+.hero-art {
+  box-shadow: 0 20px 45px rgba(6,75,54,0.2);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* BUTTONS */
+
+button {
+  transition: all 0.3s ease;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(6,75,54,0.18);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+  padding: 75px 7%;
+}
+
+.section h2 {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.subtitle {
+  color: #78695B;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+/* FEATURE CARDS */
+
+.features {
+  margin-top: 35px;
+}
+
+.card {
+  border: 1px solid rgba(217,196,163,0.7);
+  border-radius: var(--radius);
+  padding: 27px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 14px 30px rgba(6,75,54,0.12);
+  border-color: var(--gold);
+}
+
+.card h3 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.card p {
+  color: #6F6258;
+}
+
+.feature-icon {
+  width: 55px;
+  height: 55px;
+  background: var(--cream);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* TOOL SECTION */
+
+#tools {
+  background: #EEE4D3;
+}
+
+.tool {
+  border: 1px solid var(--beige);
+  box-shadow: 0 15px 35px rgba(58,36,26,0.09);
+}
+
+.tool h2 {
+  font-size: 26px;
+}
+
+/* INPUTS */
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: var(--brown);
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: var(--gold);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(6,75,54,0.1);
+}
+
+textarea {
+  line-height: 1.6;
+}
+
+/* SCAN RESULTS */
+
+.result {
+  border-left: 5px solid var(--gold);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.result h3 {
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+.result .warning {
+  color: var(--danger);
+}
+
+.result .safe {
+  color: var(--success);
+}
+
+/* HISTORY */
+
+.history-item {
+  background: #FFFCF6;
+  margin: 10px 0;
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid var(--beige);
+  overflow-wrap: anywhere;
+}
+
+.history-item b {
+  color: var(--green);
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--green);
+  color: var(--cream);
+  padding: 45px 20px;
+}
+
+footer h2 {
+  color: var(--gold);
+  font-size: 28px;
+}
+
+/* SMALL TEXT */
+
+.small {
+  line-height: 1.5;
+  font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+  header {
+    padding: 15px 5%;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 55px 6%;
+    text-align: center;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-art {
+    margin: auto;
+  }
+
+  .section {
+    padding: 55px 5%;
+  }
+
+  .section h2 {
+    font-size: 28px;
+  }
+
+  .features {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(210px, 1fr)
+    );
+  }
+
+  .tool {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  header {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .hero-art {
+    font-size: 75px;
+  }
+
+  .section h2 {
+    font-size: 25px;
+  }
+
+  .card {
+    padding: 21px;
+  }
+
+  .tool {
+    padding: 16px;
+  }
+
+  button {
+    max-width: 100%;
+  }
+}
+
+/* ACCESSIBILITY */
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--green);
+  color: white;
+}
