@@ -2,435 +2,396 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Fraud Shield helps people identify suspicious messages, phishing links and unsafe UPI payment requests.">
-  <meta name="theme-color" content="#064B36">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fraud Shield | Digital Protection</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-  <title>Fraud Shield | Detect. Prevent. Stay Safe.</title>
-
-  <link rel="stylesheet" href="style.css">
+:root{
+ --green:#064B36;
+ --deep:#032F23;
+ --cream:#F7F0E3;
+ --gold:#C8A66A;
+ --beige:#D9C4A3;
+ --white:#fff;
+ --ink:#18352B;
+ --muted:#829087;
+ --line:#E8E9E1;
+ --card:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#F8F8F4;color:var(--ink)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{
+ height:76px;padding:0 7%;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#fff;border-bottom:1px solid var(--line);
+ position:sticky;top:0;z-index:20
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+ width:43px;height:43px;border-radius:13px;
+ background:var(--green);color:var(--gold);
+ display:grid;place-items:center;font-size:24px
+}
+.brand-name{font-family:Manrope;font-size:20px;font-weight:800;color:var(--green)}
+.brand-tag{font-size:9px;letter-spacing:2px;color:#87938A;margin-top:2px}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a{text-decoration:none;color:#52645B;font-size:13px;font-weight:600}
+.nav a:hover{color:var(--green)}
+.nav-cta{
+ background:var(--green);color:white;border:0;
+ border-radius:8px;padding:12px 20px;font-weight:700;font-size:12px
+}
+.hero{
+ background:var(--deep);color:white;
+ min-height:530px;padding:85px 9%;
+ display:grid;grid-template-columns:1.15fr .85fr;
+ align-items:center;gap:50px;position:relative;overflow:hidden
+}
+.hero:before{
+ content:"";position:absolute;width:600px;height:600px;
+ border:1px solid #ffffff12;border-radius:50%;
+ right:-140px;top:-100px;
+ box-shadow:0 0 0 70px #ffffff08,0 0 0 140px #ffffff05
+}
+.hero-content{position:relative;z-index:2}
+.kicker{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:3px}
+.hero h1{
+ font-family:Manrope;font-size:clamp(42px,5.4vw,67px);
+ line-height:1.12;letter-spacing:-2.8px;margin:24px 0
+}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:15px;color:#C3D0C8;line-height:1.9;max-width:510px}
+.hero-buttons{display:flex;gap:13px;margin-top:32px;flex-wrap:wrap}
+.btn-gold{
+ border:0;background:var(--gold);color:#182B22;
+ padding:15px 23px;border-radius:8px;font-weight:700
+}
+.btn-outline{
+ border:1px solid #ffffff55;background:transparent;
+ color:white;padding:14px 22px;border-radius:8px
+}
+.hero-visual{position:relative;z-index:2;display:flex;justify-content:center}
+.security-card{
+ width:330px;background:#ffffff0D;border:1px solid #ffffff25;
+ border-radius:23px;padding:27px;backdrop-filter:blur(10px);
+ box-shadow:0 30px 80px #0003
+}
+.visual-top{display:flex;justify-content:space-between;align-items:center}
+.visual-top span{font-size:11px;color:#C3D0C8}
+.live{font-size:10px;color:#B8D9B8}
+.big-shield{
+ width:112px;height:125px;margin:35px auto 24px;
+ background:linear-gradient(145deg,#E4CA91,#B28C4B);
+ clip-path:polygon(50% 0,94% 16%,88% 69%,50% 100%,12% 69%,6% 16%);
+ display:grid;place-items:center;color:var(--deep);font-size:48px
+}
+.visual-status{text-align:center;font-family:Manrope;font-size:18px;font-weight:800}
+.visual-caption{text-align:center;color:#B8C8BE;font-size:11px;margin-top:8px}
+.visual-bottom{display:flex;justify-content:space-between;margin-top:27px;border-top:1px solid #ffffff20;padding-top:17px}
+.visual-bottom div{font-size:10px;color:#C3D0C8}
+.visual-bottom strong{display:block;color:var(--gold);font-size:17px;margin-bottom:4px}
+.trust-strip{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ background:white;padding:25px 9%;border-bottom:1px solid var(--line)
+}
+.trust-item{text-align:center;border-right:1px solid var(--line)}
+.trust-item:last-child{border:0}
+.trust-item strong{font-family:Manrope;font-size:22px;color:var(--green)}
+.trust-item p{font-size:11px;color:var(--muted);margin-top:5px}
+.section{padding:82px 8%}
+.section-heading{text-align:center;margin-bottom:42px}
+.section-heading small{color:#A17E42;font-size:10px;letter-spacing:3px;font-weight:700}
+.section-heading h2{font-family:Manrope;color:var(--green);font-size:35px;margin:13px 0}
+.section-heading p{color:var(--muted);font-size:13px;line-height:1.8}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.feature{
+ background:white;border:1px solid var(--line);border-radius:13px;
+ padding:25px 21px;transition:.25s;cursor:pointer;
+ min-height:195px
+}
+.feature:hover{
+ transform:translateY(-5px);border-color:var(--gold);
+ box-shadow:0 15px 35px #18352b0d
+}
+.feature-icon{
+ width:43px;height:43px;border-radius:11px;
+ background:#EDF3ED;display:grid;place-items:center;
+ font-size:21px;margin-bottom:20px
+}
+.feature h3{font-family:Manrope;color:var(--green);font-size:14px;margin-bottom:10px}
+.feature p{font-size:11px;color:var(--muted);line-height:1.8}
+.feature-link{display:block;margin-top:16px;color:#A17E42;font-size:11px;font-weight:700}
+.scanner-section{background:#F0F0E9}
+.scanner-layout{
+ max-width:1030px;margin:auto;display:grid;
+ grid-template-columns:245px 1fr;gap:20px
+}
+.side-panel,.main-panel{
+ background:white;border:1px solid var(--line);border-radius:14px;padding:20px
+}
+.side-panel h3{font-family:Manrope;color:var(--green);font-size:14px;margin:6px 8px 17px}
+.tool{
+ display:block;width:100%;text-align:left;padding:13px 11px;
+ background:transparent;border:0;border-radius:8px;
+ color:#647269;font-size:12px;margin-bottom:5px
+}
+.tool:hover,.tool.active{background:var(--green);color:white}
+.main-panel{padding:32px;min-height:360px}
+.main-panel h3{font-family:Manrope;color:var(--green);font-size:23px;margin-bottom:9px}
+.main-panel .intro{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:25px}
+.field{margin:16px 0}
+.field label{display:block;font-size:11px;font-weight:700;margin-bottom:8px}
+.field input,.field textarea,.field select{
+ width:100%;border:1px solid var(--line);background:#FCFCFA;
+ border-radius:8px;padding:13px;outline:none;font-size:12px
+}
+.field textarea{min-height:105px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--green)}
+.action{
+ background:var(--green);color:white;border:0;
+ border-radius:8px;padding:13px 22px;font-size:12px;font-weight:700
+}
+.output{
+ padding:17px;margin-top:20px;border-radius:9px;
+ background:#EDF4ED;border-left:4px solid var(--green);
+ font-size:12px;line-height:1.9
+}
+.output.danger{background:#FFF0EA;border-color:#B95639}
+.output h4{margin-bottom:7px;color:var(--green)}
+.output ul{padding-left:18px}
+.hidden{display:none}
+.safety{
+ background:var(--green);color:white;
+ display:grid;grid-template-columns:1fr 1fr;gap:40px;
+ align-items:center;padding:55px 8%;border-radius:15px
+}
+.safety h2{font-family:Manrope;font-size:29px;margin:12px 0}
+.safety p{color:#D2DED5;font-size:13px;line-height:1.9}
+.safety-box{background:#ffffff10;border:1px solid #ffffff30;padding:23px;border-radius:12px}
+.safety-box strong{color:var(--gold);font-size:21px}
+.safety-box p{margin-top:10px}
+.footer{
+ background:#032F23;color:white;padding:34px 8%;
+ display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap
+}
+.footer p{font-size:10px;color:#B5C8BB;margin-top:7px}
+.footer small{color:#B5C8BB;font-size:10px}
+.history-row{padding:14px 0;border-bottom:1px solid var(--line);font-size:12px}
+.history-row small{display:block;color:var(--muted);margin-top:5px}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding:70px 7%}
+ .hero-visual{display:none}
+ .feature-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .topbar{height:65px;padding:0 5%}
+ .nav{gap:12px}.nav a{font-size:10px}
+ .nav-cta{display:none}
+ .brand-name{font-size:17px}
+ .hero{padding:65px 7%}
+ .trust-strip{padding:20px 3%}
+ .trust-item strong{font-size:18px}
+ .trust-item p{font-size:9px}
+ .section{padding:60px 6%}
+ .section-heading h2{font-size:27px}
+ .feature-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .feature{padding:17px 13px;min-height:185px}
+ .feature h3{font-size:12px}
+ .scanner-layout{grid-template-columns:1fr}
+ .side-panel{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ .side-panel h3{grid-column:1/-1}
+ .main-panel{padding:21px}
+ .safety{grid-template-columns:1fr;padding:32px 7%}
+ .footer{padding:30px 7%}
+}
+</style>
 </head>
-
 <body>
 
-<!-- NAVIGATION -->
-<header>
-  <div class="logo">🛡️ Fraud Shield</div>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#features">Features</a>
-    <a href="#tools">Scan Now</a>
-    <a href="#about">About</a>
-    <a href="#history">History</a>
-
-    <select id="language" aria-label="Select language"
-      style="width:auto;margin:0;padding:9px"
-      onchange="changeLanguage()">
-      <option value="en">English</option>
-      <option value="kn">ಕನ್ನಡ</option>
-      <option value="hi">हिंदी</option>
-    </select>
-  </nav>
+<header class="topbar">
+ <div class="brand">
+  <div class="brand-icon">⬡</div>
+  <div><div class="brand-name">Fraud Shield</div><div class="brand-tag">DIGITAL PROTECTION</div></div>
+ </div>
+ <nav class="nav">
+  <a href="#home">Home</a><a href="#features">Features</a>
+  <a href="#scanner">Security Centre</a>
+  <a href="#help">Help</a>
+ </nav>
+ <button class="nav-cta" onclick="goScanner()">Start Protection ↗</button>
 </header>
 
-<!-- HERO SECTION -->
 <section class="hero" id="home">
-
-  <div class="hero-content">
-
-    <h1>Fraud Shield</h1>
-
-    <h2>AI-Powered Digital Banking Fraud Prevention</h2>
-
-    <p>Detect. Prevent. Stay Safe.</p>
-
-    <p>
-      Protect yourself from digital payment scams, fake bank messages,
-      phishing links and suspicious UPI requests.
-      Make your digital transactions safer with Fraud Shield.
-    </p>
-
-    <button onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">
-      Get Started →
-    </button>
-
-    <button
-      style="background:var(--gold);color:var(--brown)"
-      onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
-      Explore Features
-    </button>
-
+ <div class="hero-content">
+  <div class="kicker">YOUR TRUSTED DIGITAL SAFETY PARTNER</div>
+  <h1>Think smart.<br>Stay safe.<br><span>Stay protected.</span></h1>
+  <p>One smart place to check suspicious messages, inspect website links and make safer digital payment decisions.</p>
+  <div class="hero-buttons">
+   <button class="btn-gold" onclick="goScanner()">Explore Security Tools →</button>
+   <button class="btn-outline" onclick="document.querySelector('#features').scrollIntoView({behavior:'smooth'})">Discover Features</button>
   </div>
-
-  <div class="hero-art">🔒</div>
-
+ </div>
+ <div class="hero-visual">
+  <div class="security-card">
+   <div class="visual-top"><span>FRAUD SHIELD PROTECTION</span><span class="live">● ACTIVE</span></div>
+   <div class="big-shield">✓</div>
+   <div class="visual-status">Your Safety Matters</div>
+   <div class="visual-caption">Stay alert. Verify every digital request.</div>
+   <div class="visual-bottom">
+    <div><strong>08</strong>Security tools</div>
+    <div><strong>03</strong>Languages</div>
+    <div><strong>24/7</strong>Awareness</div>
+   </div>
+  </div>
+ </div>
 </section>
 
-<!-- FEATURES -->
+<div class="trust-strip">
+ <div class="trust-item"><strong>08</strong><p>Security Features</p></div>
+ <div class="trust-item"><strong>03</strong><p>Supported Languages</p></div>
+ <div class="trust-item"><strong>100%</strong><p>Safety Awareness Focus</p></div>
+</div>
+
 <section class="section" id="features">
-
-  <h2>Our Powerful Features</h2>
-
-  <p class="subtitle">
-    Smart digital safety tools designed to protect everyone.
-  </p>
-
-  <div class="features">
-
-    <div class="card">
-      <div class="feature-icon">✉️</div>
-      <h3>1. AI Message Scam Detector</h3>
-      <p>
-        Analyse suspicious SMS messages, fake bank alerts
-        and fraudulent payment-related messages.
-      </p>
-      <button onclick="openTool('message')">Analyse Message →</button>
-    </div>
-
-    <div class="card">
-      <div class="feature-icon">🔗</div>
-      <h3>2. URL / Website Scanner</h3>
-      <p>
-        Examine website addresses and identify potential
-        phishing links and suspicious URL patterns.
-      </p>
-      <button onclick="openTool('url')">Scan URL →</button>
-    </div>
-
-    <div class="card">
-      <div class="feature-icon">💳</div>
-      <h3>3. UPI Payment Safety Checker</h3>
-      <p>
-        Identify potentially unsafe UPI payment requests
-        and understand safe digital payment practices.
-      </p>
-      <button onclick="openTool('upi')">Check UPI →</button>
-    </div>
-
-    <div class="card">
-      <div class="feature-icon">🌐</div>
-      <h3>4. Multilingual Support</h3>
-      <p>
-        Access digital safety information in English,
-        Kannada and Hindi.
-      </p>
-      <button onclick="document.getElementById('language').focus()">
-        Change Language →
-      </button>
-    </div>
-
-    <div class="card">
-      <div class="feature-icon">🧭</div>
-      <h3>5. Smart Action Recommendation</h3>
-      <p>
-        Receive useful safety recommendations based on
-        suspicious messages, URLs and payment requests.
-      </p>
-      <button onclick="openTool('recommend')">View Recommendations →</button>
-    </div>
-
-    <div class="card">
-      <div class="feature-icon">📁</div>
-      <h3>6. Digital Evidence Collector</h3>
-      <p>
-        Organise suspicious messages, screenshots,
-        URLs and transaction-related evidence.
-      </p>
-      <button onclick="openTool('evidence')">Collect Evidence →</button>
-    </div>
-
-    <div class="card">
-      <div class="feature-icon">🤖</div>
-      <h3>7. Scam Explainer AI</h3>
-      <p>
-        Understand common digital fraud techniques,
-        warning signs and methods of prevention.
-      </p>
-      <button onclick="openTool('explainer')">Explore Scams →</button>
-    </div>
-
-    <div class="card">
-      <div class="feature-icon">🕒</div>
-      <h3>8. Automatic Scan History</h3>
-      <p>
-        Access previous scans with their results,
-        dates and timestamps.
-      </p>
-      <button onclick="openTool('history')">View History →</button>
-    </div>
-
-  </div>
+ <div class="section-heading">
+  <small>THE FRAUD SHIELD EXPERIENCE</small>
+  <h2>Everything you need to stay safer</h2>
+  <p>Simple tools. Clear guidance. Smarter digital decisions.</p>
+ </div>
+ <div class="feature-grid" id="featuresGrid"></div>
 </section>
 
-<!-- SCANNING CENTRE -->
-<section class="section" id="tools">
-
-  <h2>Fraud Detection Centre</h2>
-
-  <p class="subtitle">
-    Choose a tool and check suspicious digital activities.
-  </p>
-
-  <div class="tool">
-
-    <label for="toolSelect">Select a feature</label>
-
-    <select id="toolSelect" onchange="showTool()">
-      <option value="message">AI Message Scam Detector</option>
-      <option value="url">URL / Website Scanner</option>
-      <option value="upi">UPI Payment Safety Checker</option>
-      <option value="recommend">Smart Action Recommendation</option>
-      <option value="evidence">Digital Evidence Collector</option>
-      <option value="explainer">Scam Explainer AI</option>
-      <option value="history">Automatic Scan History</option>
-    </select>
-
-    <!-- MESSAGE DETECTOR -->
-    <div id="messageTool">
-
-      <h2>Message Scam Detector</h2>
-
-      <p>Paste the message you want to analyse.</p>
-
-      <label for="messageInput">Suspicious message</label>
-
-      <textarea id="messageInput"
-        placeholder="Example: Your bank account will be blocked. Update your KYC immediately...">
-      </textarea>
-
-      <button onclick="scanMessage()">Analyse Message</button>
-
-      <div class="result" id="messageResult" aria-live="polite"></div>
-
-    </div>
-
-    <!-- URL SCANNER -->
-    <div id="urlTool" hidden>
-
-      <h2>URL / Website Scanner</h2>
-
-      <p>Enter a website address to examine its URL patterns.</p>
-
-      <label for="urlInput">Website URL</label>
-
-      <input
-        type="url"
-        id="urlInput"
-        placeholder="https://example.com">
-
-      <button onclick="scanURL()">Scan Website</button>
-
-      <div class="result" id="urlResult" aria-live="polite"></div>
-
-    </div>
-
-    <!-- UPI CHECKER -->
-    <div id="upiTool" hidden>
-
-      <h2>UPI Payment Safety Checker</h2>
-
-      <p>Describe the payment request or instructions you received.</p>
-
-      <label for="upiInput">Payment request details</label>
-
-      <textarea id="upiInput"
-        placeholder="Example: Someone is asking me to enter my UPI PIN to receive money...">
-      </textarea>
-
-      <button onclick="scanUPI()">Check Payment Safety</button>
-
-      <div class="result" id="upiResult" aria-live="polite"></div>
-
-    </div>
-
-    <!-- RECOMMENDATIONS -->
-    <div id="recommendTool" hidden>
-
-      <h2>Smart Action Recommendations</h2>
-
-      <p>Follow these essential digital payment safety practices.</p>
-
-      <div class="result" style="display:block">
-
-        <p>✓ Never share your OTP with anyone.</p>
-        <p>✓ Never disclose your UPI PIN.</p>
-        <p>✓ You do not need a UPI PIN to receive money.</p>
-        <p>✓ Avoid clicking unexpected payment links.</p>
-        <p>✓ Verify bank messages through official channels.</p>
-        <p>✓ Contact your bank if you notice an unauthorised transaction.</p>
-        <p>✓ In India, report suspected cyber financial fraud through 1930 or cybercrime.gov.in.</p>
-
-      </div>
-
-    </div>
-
-    <!-- EVIDENCE COLLECTOR -->
-    <div id="evidenceTool" hidden>
-
-      <h2>Digital Evidence Collector</h2>
-
-      <label for="evidenceDescription">Evidence description</label>
-
-      <textarea id="evidenceDescription"
-        placeholder="Describe the suspicious activity...">
-      </textarea>
-
-      <label for="evidenceFile">Upload screenshot or document</label>
-
-      <input type="file"
-        id="evidenceFile"
-        accept="image/*,.pdf">
-
-      <button onclick="saveEvidence()">Save Evidence Details</button>
-
-      <div class="result" id="evidenceResult" aria-live="polite"></div>
-
-    </div>
-
-    <!-- SCAM EXPLAINER -->
-    <div id="explainerTool" hidden>
-
-      <h2>Scam Explainer AI</h2>
-
-      <p>Select a scam category to understand how it works.</p>
-
-      <label for="scamType">Choose scam type</label>
-
-      <select id="scamType">
-        <option value="upi">UPI Payment Scam</option>
-        <option value="otp">OTP Theft</option>
-        <option value="phishing">Phishing Link</option>
-        <option value="bank">Fake Bank Message</option>
-        <option value="kyc">Fake KYC Update</option>
-      </select>
-
-      <button onclick="explainScam()">Explain Scam</button>
-
-      <div class="result" id="explainResult" aria-live="polite"></div>
-
-    </div>
-
-    <!-- SCAN HISTORY -->
-    <div id="historyTool" hidden>
-
-      <h2>Automatic Scan History</h2>
-
-      <p>View your previous scan records.</p>
-
-      <div id="historyList"></div>
-
-      <button onclick="clearHistory()" style="background:#8b3025">
-        Clear History
-      </button>
-
-    </div>
-
-    <p class="small">
-      Note: This prototype provides preliminary checks.
-      Results cannot guarantee that a message, URL or transaction is safe.
-    </p>
-
-  </div>
+<section class="section scanner-section" id="scanner">
+ <div class="section-heading">
+  <small>YOUR PERSONAL SECURITY DESK</small>
+  <h2>Security Centre</h2>
+  <p>Select a tool to check a message, website or payment request.</p>
+ </div>
+ <div class="scanner-layout">
+  <aside class="side-panel">
+   <h3>SECURITY TOOLS</h3>
+   <div id="toolButtons"></div>
+  </aside>
+  <main class="main-panel" id="toolContent"></main>
+ </div>
 </section>
 
-<!-- ABOUT -->
-<section class="section" id="about">
-
-  <h2>About Fraud Shield</h2>
-
-  <p class="subtitle">
-    Making digital banking safer through awareness and technology.
-  </p>
-
-  <div class="features">
-
-    <div class="card">
-      <h3>Our Mission</h3>
-      <p>
-        To help people recognise digital payment fraud
-        and make informed online payment decisions.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Our Vision</h3>
-      <p>
-        To create a safer digital payment environment
-        through accessible fraud awareness and detection tools.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Our Goal</h3>
-      <p>
-        To make digital safety understandable and
-        accessible to everyone.
-      </p>
-    </div>
-
+<section class="section" id="help">
+ <div class="safety">
+  <div>
+   <div class="kicker">YOUR SAFETY COMES FIRST</div>
+   <h2>Think you've been scammed?</h2>
+   <p>Do not panic. Stop interacting with the suspicious sender or website. Contact your bank immediately if payment details or money are involved.</p>
   </div>
+  <div class="safety-box">
+   <strong>Cyber fraud helpline: 1930</strong>
+   <p>If you lose money to a cyber financial fraud in India, report it immediately.</p>
+   <p><a href="https://cybercrime.gov.in/" target="_blank" style="color:#E5C98F">Official Cyber Crime Portal ↗</a></p>
+  </div>
+ </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="section">
-
-  <h2>How Fraud Shield Works</h2>
-
-  <p class="subtitle">Three simple steps towards safer digital payments.</p>
-
-  <div class="features">
-
-    <div class="card">
-      <h3>01. Submit</h3>
-      <p>Enter a suspicious message, URL or payment request.</p>
-    </div>
-
-    <div class="card">
-      <h3>02. Analyse</h3>
-      <p>Our prototype checks the submitted information for warning signs.</p>
-    </div>
-
-    <div class="card">
-      <h3>03. Stay Safe</h3>
-      <p>Understand the results and follow the recommended safety actions.</p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- HISTORY ANCHOR -->
-<section id="history" class="section">
-  <h2>Stay Informed. Stay Protected.</h2>
-  <p class="subtitle">
-    Your digital safety starts with recognising the warning signs.
-  </p>
-  <div style="text-align:center">
-    <button onclick="openTool('history')">View Your Scan History</button>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-
-  <h2>🛡️ Fraud Shield</h2>
-
-  <p>Detect. Prevent. Stay Safe.</p>
-
-  <p>Your Digital Safety, Our Priority.</p>
-
-  <p>
-    Protect your information. Verify before you trust.
-  </p>
-
-  <p>© 2026 Fraud Shield. All Rights Reserved.</p>
-
+<footer class="footer">
+ <div><strong style="font-family:Manrope;font-size:19px">Fraud Shield</strong><p>Detect. Prevent. Stay Safe.</p></div>
+ <small>Digital safety awareness platform · © 2026 Fraud Shield</small>
 </footer>
 
-<!-- JAVASCRIPT -->
-<script src="script.js"></script>
-
+<script>
+const features=[
+ {id:"message",icon:"✉",name:"AI Message Scam Detector",desc:"Check suspicious SMS, emails and messages."},
+ {id:"url",icon:"↗",name:"URL / Website Scanner",desc:"Inspect website links for suspicious patterns."},
+ {id:"upi",icon:"▤",name:"UPI Payment Safety Checker",desc:"Review UPI IDs and payment requests."},
+ {id:"language",icon:"◎",name:"Multilingual Support",desc:"Essential guidance in English, Hindi and Kannada."},
+ {id:"recommend",icon:"⬡",name:"Smart Action Recommendation",desc:"Get clear next steps after a scan."},
+ {id:"evidence",icon:"▣",name:"Digital Evidence Collector",desc:"Record important incident details."},
+ {id:"explainer",icon:"✧",name:"Scam Explainer",desc:"Understand why a request may be suspicious."},
+ {id:"history",icon:"◷",name:"Automatic Scan History",desc:"Review previous scans with date and time."}
+];
+let lastWarnings=[],lastType="General";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function history(){try{return JSON.parse(localStorage.getItem("fs_history")||"[]")}catch{return []}}
+function save(type,result){
+ const h=history();h.unshift({type,result,date:new Date().toLocaleString()});
+ localStorage.setItem("fs_history",JSON.stringify(h.slice(0,100)));lastType=type;
+}
+function goScanner(){document.querySelector("#scanner").scrollIntoView({behavior:"smooth"});show("message")}
+function setup(){
+ $("featuresGrid").innerHTML=features.map(f=>`<div class="feature" onclick="goTool('${f.id}')"><div class="feature-icon">${f.icon}</div><h3>${f.name}</h3><p>${f.desc}</p><span class="feature-link">OPEN TOOL →</span></div>`).join("");
+ $("toolButtons").innerHTML=features.map(f=>`<button class="tool" id="b-${f.id}" onclick="show('${f.id}')">${f.icon} &nbsp; ${f.name}</button>`).join("");
+ show("message");
+}
+function goTool(id){goScanner();show(id)}
+function show(id){
+ document.querySelectorAll(".tool").forEach(b=>b.classList.remove("active"));
+ $("b-"+id).classList.add("active");
+ const pages={
+ message:`<h3>Message Scam Detector</h3><p class="intro">Paste a suspicious message to identify common warning signs.</p><div class="field"><label>MESSAGE CONTENT</label><textarea id="msg" placeholder="Paste your suspicious message here..."></textarea></div><button class="action" onclick="scanMessage()">Analyse Message →</button><div id="result"></div>`,
+ url:`<h3>Website Scanner</h3><p class="intro">Check a website address for basic suspicious URL patterns.</p><div class="field"><label>WEBSITE ADDRESS</label><input id="url" placeholder="https://example.com"></div><button class="action" onclick="scanURL()">Scan Website →</button><div id="result"></div>`,
+ upi:`<h3>UPI Safety Checker</h3><p class="intro">Review the format of a UPI ID and the instructions in a payment request.</p><div class="field"><label>UPI ID</label><input id="upi" placeholder="name@bank"></div><div class="field"><label>PAYMENT MESSAGE (OPTIONAL)</label><textarea id="paymsg" placeholder="Paste the payment request..."></textarea></div><button class="action" onclick="scanUPI()">Check UPI →</button><div id="result"></div>`,
+ language:`<h3>Language Support</h3><p class="intro">Choose your preferred language for basic safety guidance.</p><div class="field"><label>SELECT LANGUAGE</label><select id="lang"><option value="en">English</option><option value="hi">Hindi</option><option value="kn">Kannada</option></select></div><button class="action" onclick="translate()">Apply Language →</button><div id="result"></div>`,
+ recommend:`<h3>Smart Action Recommendation</h3><p class="intro">Get practical safety steps based on your latest scan.</p><button class="action" onclick="recommend()">Show Recommendations →</button><div id="result"></div>`,
+ evidence:`<h3>Digital Evidence Collector</h3><p class="intro">Save incident details locally in this browser. Never record passwords, OTPs or PINs.</p><div class="field"><label>INCIDENT TYPE</label><select id="etype"><option>Suspicious message</option><option>Suspicious website</option><option>UPI payment request</option><option>Other incident</option></select></div><div class="field"><label>INCIDENT DETAILS</label><textarea id="edesc" placeholder="Describe what happened..."></textarea></div><button class="action" onclick="saveEvidence()">Save Record →</button><div id="result"></div>`,
+ explainer:`<h3>Scam Explainer</h3><p class="intro">Understand the warning signs found in your most recent scan.</p><button class="action" onclick="explain()">Explain Scan →</button><div id="result"></div>`,
+ history:`<h3>Scan History</h3><p class="intro">Your recent scan records saved on this browser.</p><div id="historyList"></div><button class="action" onclick="clearHistory()" style="margin-top:18px">Clear History</button>`
+ };
+ $("toolContent").innerHTML=pages[id];
+ if(id==="history")renderHistory();
+}
+function result(title,items,warn,type){
+ $("result").innerHTML=`<div class="output ${warn?'danger':''}"><h4>${esc(title)}</h4><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+ save(type,title);
+}
+function scanMessage(){
+ let v=$("msg").value.trim();if(!v)return alert("Please enter a message.");
+ let rules=[[/otp|one.time.password/i,"Requests OTP information"],[/upi pin|atm pin|password/i,"Requests confidential banking details"],[/urgent|immediately|account blocked|suspended/i,"Creates urgency or fear"],[/prize|lottery|free gift/i,"Promises unexpected rewards"],[/click here|verify now|claim now/i,"Uses suspicious action requests"],[/send money|transfer money/i,"Requests immediate payment"]];
+ lastWarnings=rules.filter(x=>x[0].test(v)).map(x=>x[1]);
+ result(lastWarnings.length?"Suspicious warning signs found":"No common warning signs detected",lastWarnings.length?lastWarnings:["No common warning patterns found. This does not prove the message is safe."],lastWarnings.length,"Message scan");
+}
+function scanURL(){
+ let raw=$("url").value.trim();if(!raw)return alert("Enter a website address.");
+ let u;try{u=new URL(/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(raw)?raw:"https://"+raw);if(!["http:","https:"].includes(u.protocol))throw 0}catch{return alert("Enter a valid website URL.")}
+ let w=[];if(u.protocol!=="https:")w.push("The website does not use HTTPS.");if(u.username||u.password)w.push("The URL contains embedded login information.");if(/^\d{1,3}(\.\d{1,3}){3}$/.test(u.hostname))w.push("The hostname is an IP address.");if(u.hostname.includes("xn--"))w.push("The hostname uses encoded international characters.");if(/login|verify|free|prize|urgent|account/i.test(u.hostname))w.push("The domain contains words sometimes used in deceptive links.");
+ lastWarnings=w;result(w.length?"Potential warning signs found":"No basic warning signs detected",w.length?w:["No basic patterns detected. The website has not been verified as safe."],w.length,"Website scan");
+}
+function scanUPI(){
+ let id=$("upi").value.trim(),msg=$("paymsg").value.trim();if(!id)return alert("Enter a UPI ID.");
+ let w=[];if(!/^[a-zA-Z0-9._-]{2,256}@[a-zA-Z]{2,64}$/.test(id))w.push("UPI ID format appears invalid.");if(/collect request|approve.*request|receive money.*pin/i.test(msg))w.push("Receiving money should not require entering your UPI PIN.");if(/urgent|immediately|account blocked/i.test(msg))w.push("The request creates urgency or pressure.");if(/otp|share.*pin|tell.*pin/i.test(msg))w.push("The message requests confidential information.");
+ lastWarnings=w;result(w.length?"UPI warning signs found":"No basic warning signs detected",w.length?w:["Basic checks found no warning signs. The recipient's identity is not verified."],w.length,"UPI check");
+}
+function recommend(){
+ let items=lastWarnings.length?["Do not click links or follow unknown payment instructions.","Never share your OTP, UPI PIN or password.","Verify the sender through an official channel.","Do not pay until the request is verified.","If money was lost, contact your bank and report it immediately."]:["No common warning signs were detected in the last scan.","Verify the sender and recipient independently.","Never share your OTP, UPI PIN or password."];
+ $("result").innerHTML=`<div class="output"><h4>Your recommended actions</h4><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+}
+function translate(){
+ let lang=$("lang").value,words={
+ en:["Never share your OTP or UPI PIN.","Verify payment requests through official channels.","Think before opening unknown links."],
+ hi:["अपना OTP या UPI PIN कभी साझा न करें।","आधिकारिक माध्यम से भुगतान अनुरोध सत्यापित करें।","अज्ञात लिंक खोलने से पहले सोचें।"],
+ kn:["ನಿಮ್ಮ OTP ಅಥವಾ UPI PIN ಅನ್ನು ಎಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.","ಅಧಿಕೃತ ಮಾರ್ಗದ ಮೂಲಕ ಪಾವತಿ ವಿನಂತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.","ಅಪರಿಚಿತ ಲಿಂಕ್ ತೆರೆಯುವ ಮೊದಲು ಯೋಚಿಸಿ."]
+ };
+ $("result").innerHTML=`<div class="output"><h4>Safety Guidance</h4><ul>${words[lang].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+}
+function saveEvidence(){
+ let d=$("edesc").value.trim();if(!d)return alert("Describe the incident first.");
+ let a=[];try{a=JSON.parse(localStorage.getItem("fs_evidence")||"[]")}catch{}
+ a.unshift({type:$("etype").value,description:d,date:new Date().toLocaleString()});
+ localStorage.setItem("fs_evidence",JSON.stringify(a));
+ $("result").innerHTML='<div class="output"><h4>Record saved successfully</h4><p>Incident details have been saved in this browser.</p></div>';
+}
+function explain(){
+ let w=lastWarnings.length?lastWarnings:["No warning signs were recorded in the last scan."];
+ $("result").innerHTML=`<div class="output"><h4>Understanding the scan</h4><ul>${w.map(x=>`<li>${esc(x)}. This may indicate risk. Verify independently before taking action.</li>`).join("")}</ul></div>`;
+}
+function renderHistory(){
+ let h=history();$("historyList").innerHTML=h.length?h.map(x=>`<div class="history-row"><strong>${esc(x.type)}</strong><br>${esc(x.result)}<small>${esc(x.date)}</small></div>`).join(""):"<p style='font-size:12px;color:#829087'>No scans recorded yet.</p>";
+}
+function clearHistory(){if(confirm("Delete all scan history from this browser?")){localStorage.removeItem("fs_history");renderHistory()}}
+setup();
+</script>
 </body>
 </html>
